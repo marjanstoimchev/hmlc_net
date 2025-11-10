@@ -1,6 +1,6 @@
 # HMLC Network - Hierarchical Multi-Label Classification
 
-A PyTorch Lightning implementation of Hierarchical Multi-Label Classification (HMLC) for remote sensing datasets with Hydra configuration management.
+A PyTorch Lightning implementation of Hierarchical Multi-label Classification of Land Use/ Land Cover in Remote Sensing Images.
 
 ## Features
 
