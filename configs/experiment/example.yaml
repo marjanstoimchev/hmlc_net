@@ -1,0 +1,40 @@
+# Example experiment configuration
+# Usage: python train.py experiment=example
+
+# @package _global_
+
+defaults:
+  - override /dataset: bigearthnet43
+  - override /model: hmlc
+
+experiment_name: bigearthnet43_convnextv2_base
+
+# Override dataset settings
+dataset:
+  batch_size: 64
+  num_workers: 8
+  image_size: 224
+
+# Override model settings
+model:
+  backbone: convnextv2_base.fcmae_ft_in22k_in1k
+  pretrained: true
+  w0: 0.75
+  lr: 1e-4
+  weight_decay: 0.01
+  warmup_epochs: 5
+  max_epochs: 100
+
+# Override trainer settings
+trainer:
+  max_epochs: 100
+  precision: 16-mixed
+  gradient_clip_val: 1.0
+
+# Enable W&B logging
+wandb:
+  enabled: true
+  project: hmlc
+  name: ${experiment_name}
+
+seed: 42

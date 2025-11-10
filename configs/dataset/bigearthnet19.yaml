@@ -1,0 +1,24 @@
+# BigEarthNet-19 HMLC Dataset Configuration
+
+_target_: src.data.datamodule.HMLCDataModule
+
+repo_id: marjandl/BigEarthNet-19-HMLC
+dataset_name: bigearthnet19
+
+# Path to local images (update this to your local path)
+image_root: /path/to/BigEarthNet-19/images
+
+# Depth mapping will be loaded from src.utils.hierarchies
+depths_by_label: null  # Will be populated by the training script
+
+# Data loader settings
+batch_size: 32
+num_workers: 4
+pin_memory: true
+persistent_workers: true
+
+# Image settings
+image_size: 224
+
+# Delimiter for TSV files
+delimiter: "\t"

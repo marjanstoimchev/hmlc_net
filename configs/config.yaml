@@ -1,0 +1,48 @@
+# Main Hydra Configuration
+
+defaults:
+  - model: hmlc
+  - dataset: bigearthnet43
+  - trainer: default
+  - _self_
+
+# Experiment settings
+experiment_name: hmlc_experiment
+seed: 42
+
+# Output directory
+output_dir: outputs/${experiment_name}/${now:%Y-%m-%d_%H-%M-%S}
+
+# Logging
+wandb:
+  enabled: false
+  project: hmlc
+  entity: null
+  name: ${experiment_name}
+
+# Callbacks
+callbacks:
+  model_checkpoint:
+    monitor: val/f1
+    mode: max
+    save_top_k: 3
+    save_last: true
+    filename: "epoch={epoch:02d}-val_f1={val/f1:.4f}"
+    dirpath: ${output_dir}/checkpoints
+
+  early_stopping:
+    monitor: val/f1
+    mode: max
+    patience: 15
+    min_delta: 0.001
+
+  learning_rate_monitor:
+    logging_interval: epoch
+
+# Hydra settings
+hydra:
+  run:
+    dir: ${output_dir}
+  sweep:
+    dir: outputs/sweeps/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${hydra.job.num}

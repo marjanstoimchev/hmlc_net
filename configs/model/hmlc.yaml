@@ -1,0 +1,36 @@
+# HMLC Model Configuration
+
+_target_: src.models.lightning_module.HMLCLightningModule
+
+# Backbone architecture (any timm model)
+# Popular choices:
+#   - convnextv2_base.fcmae_ft_in22k_in1k
+#   - convnextv2_large.fcmae_ft_in22k_in1k
+#   - vit_base_patch16_224.dino
+#   - resnet50.a1_in1k
+backbone: convnextv2_base.fcmae_ft_in22k_in1k
+
+# Whether to use pretrained weights
+pretrained: true
+
+# Number of classes (will be set by training script based on dataset)
+num_classes: 43
+
+# Hierarchy depths (will be set by training script based on dataset)
+depths: null
+
+# Hierarchical weighting parameter w0
+# - 1.0: no hierarchical weighting (all classes equal)
+# - 0.75: moderate hierarchical weighting (paper default)
+# - 0.5: strong hierarchical weighting (emphasize root classes)
+w0: 0.75
+
+# Optimizer settings
+optimizer: adamw
+lr: 1e-4
+weight_decay: 0.01
+
+# Learning rate scheduler
+scheduler: cosine
+warmup_epochs: 5
+max_epochs: 100
